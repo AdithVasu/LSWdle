@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  /* Official LEGO Star Wars Palette */
+  --color-lsw-blue: #0055bf;
+  --color-lsw-red: #e3000b;
+  --color-lsw-yellow: #ffd500;
+  
+  /* Feedback Colors */
+  --color-correct: #46a35e;
+  --color-partial: #d2ad21;
+}
+
+body {
+  @apply bg-slate-950 text-white min-h-screen font-sans;
+}
