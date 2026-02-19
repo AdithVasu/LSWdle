@@ -4,7 +4,6 @@ import SearchBar from '../components/SearchBar';
 import GameHeader from '../components/GameHeader';
 import AllHints from '../components/AllHints';
 import GameOverCard from '../components/GameOverCard';
-// New Import
 import { recordLevelWin } from '../utils/gameUtils';
 
 export default function LevelGame({ onBack }: { onBack: () => void }) {
@@ -13,7 +12,7 @@ export default function LevelGame({ onBack }: { onBack: () => void }) {
   const [guesses, setGuesses] = useState<any[]>([]);
   const [gameState, setGameState] = useState<'playing' | 'won' | 'lost'>('playing');
 
-  const levelLabels = ["Hint 1: Level Type", "Hint 2: Party Size Flow", "Hint 3: Unique Gimmick", "Hint 4: Episode", "Hint 5: Primary Objective"];
+  const levelLabels = ["Level Type", "Party Size", "Unique Gimmick", "Episode", "Primary Objective"];
 
   const startNewGame = async () => {
     setSecret(null); 
@@ -37,36 +36,32 @@ export default function LevelGame({ onBack }: { onBack: () => void }) {
     const nextGuesses = [...guesses, item]; 
     setGuesses(nextGuesses);
     
-    // Check for Victory
     if (item.name.toLowerCase() === secret.name.toLowerCase()) {
       setGameState('won');
-      // RECORD WIN: Trigger the database update
       recordLevelWin();
     } 
-    // Check for Loss
     else if (nextGuesses.length >= 5) {
       setGameState('lost');
     }
   };
 
-  // Logic for which hint to reveal
   const count = gameState === 'won' ? guesses.length - 1 : guesses.length;
 
   if (!secret) return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-950 text-white font-black italic uppercase animate-pulse">
+    <div className="min-h-screen flex items-center justify-center bg-slate-950 text-white font-bold uppercase">
       Initialising Mission...
     </div>
   );
 
   return (
-    <div className="flex flex-col items-center p-6 min-h-screen bg-slate-950 text-white selection:bg-lsw-blue">
+    <div className="flex flex-col items-center p-6 min-h-screen bg-slate-950 text-white">
       <GameHeader onBack={onBack} attempt={guesses.length + 1} />
       
       <div className="text-center mb-10">
-        <h1 className="text-4xl md:text-5xl font-black italic uppercase tracking-tighter">
-          Guess the <span className="text-lsw-blue">Level</span>
+        <h1 className="text-4xl font-bold uppercase">
+          Guess the <span className="text-blue-500">Level</span>
         </h1>
-        <p className="text-[10px] text-slate-500 uppercase font-bold tracking-[0.2em] mt-2">
+        <p className="text-xs text-slate-500 uppercase font-bold mt-2">
           Scout the galaxy and identify the location
         </p>
       </div>
@@ -97,7 +92,7 @@ export default function LevelGame({ onBack }: { onBack: () => void }) {
           {guesses.length > 0 && (
             <div className="mt-8 flex flex-wrap justify-center gap-2">
               {guesses.map((g, i) => (
-                <span key={i} className="text-[10px] bg-slate-900 border border-slate-800 px-3 py-1 rounded-full text-slate-400 font-bold uppercase">
+                <span key={i} className="text-[10px] bg-slate-900 border border-slate-800 px-3 py-1 rounded-lg text-slate-400 font-bold uppercase">
                   {g.name}
                 </span>
               ))}

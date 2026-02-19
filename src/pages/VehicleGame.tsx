@@ -4,7 +4,6 @@ import SearchBar from '../components/SearchBar';
 import GameHeader from '../components/GameHeader';
 import AllHints from '../components/AllHints';
 import GameOverCard from '../components/GameOverCard';
-// New Import
 import { recordVehicleWin } from '../utils/gameUtils';
 
 export default function VehicleGame({ onBack }: { onBack: () => void }) {
@@ -13,7 +12,7 @@ export default function VehicleGame({ onBack }: { onBack: () => void }) {
   const [guesses, setGuesses] = useState<any[]>([]);
   const [gameState, setGameState] = useState<'playing' | 'won' | 'lost'>('playing');
 
-  const vehicleLabels = ["Hint 1: Primary Color", "Hint 2: Pilot Type", "Hint 3: Unlock Level", "Hint 4: Primary Pilot", "Hint 5: Price (Studs)"];
+  const vehicleLabels = ["Primary Color", "Pilot Type", "Unlock Level", "Primary Pilot", "Price (Studs)"];
 
   const startNewGame = async () => {
     setSecret(null); 
@@ -37,13 +36,10 @@ export default function VehicleGame({ onBack }: { onBack: () => void }) {
     const nextGuesses = [...guesses, item]; 
     setGuesses(nextGuesses);
     
-    // Check for Victory
     if (item.name.toLowerCase() === secret.name.toLowerCase()) {
       setGameState('won');
-      // RECORD WIN: Sync the vehicle victory to the archives
       recordVehicleWin();
     } 
-    // Check for Loss
     else if (nextGuesses.length >= 5) {
       setGameState('lost');
     }
@@ -52,21 +48,20 @@ export default function VehicleGame({ onBack }: { onBack: () => void }) {
   const count = gameState === 'won' ? guesses.length - 1 : guesses.length;
 
   if (!secret) return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-950 text-white font-black italic uppercase animate-pulse">
+    <div className="min-h-screen flex items-center justify-center bg-slate-950 text-white font-bold uppercase">
       Scanning Hangar...
     </div>
   );
 
   return (
-    <div className="flex flex-col items-center p-6 min-h-screen bg-slate-950 text-white selection:bg-white selection:text-black">
-      
+    <div className="flex flex-col items-center p-6 min-h-screen bg-slate-950 text-white">
       <GameHeader onBack={onBack} attempt={guesses.length + 1} />
       
       <div className="text-center mb-10">
-        <h1 className="text-4xl md:text-5xl font-black italic uppercase tracking-tighter">
+        <h1 className="text-4xl font-bold uppercase">
           Guess the <span className="text-slate-400">Vehicle</span>
         </h1>
-        <p className="text-[10px] text-slate-500 uppercase font-bold tracking-[0.2em] mt-2">
+        <p className="text-xs text-slate-500 uppercase font-bold mt-2">
           Identify the fleet of the republic and empire
         </p>
       </div>
@@ -97,7 +92,7 @@ export default function VehicleGame({ onBack }: { onBack: () => void }) {
           {guesses.length > 0 && (
             <div className="mt-8 flex flex-wrap justify-center gap-2">
               {guesses.map((g, i) => (
-                <span key={i} className="text-[10px] bg-slate-900 border border-slate-800 px-3 py-1 rounded-full text-slate-400 font-bold uppercase">
+                <span key={i} className="text-[10px] bg-slate-900 border border-slate-800 px-3 py-1 rounded-lg text-slate-400 font-bold uppercase">
                   {g.name}
                 </span>
               ))}

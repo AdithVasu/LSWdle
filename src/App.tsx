@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase } from './supabase-client';
 
-// Pages
 import AuthScreen from './pages/AuthScreen';
 import LevelGame from './pages/LevelGame';
 import CharacterGame from './pages/CharacterGame';
@@ -56,49 +55,55 @@ export default function App() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-950 text-white selection:bg-lsw-blue/30">
+    <main className="min-h-screen bg-slate-950 text-white">
       {currentView === 'hub' && (
-        <div className="flex flex-col items-center justify-center min-h-screen p-6 animate-in fade-in duration-700">
+        <div className="flex flex-col items-center justify-center min-h-screen p-6">
+          
           <div className="mb-12 text-center">
-            <h1 className="text-7xl font-black italic tracking-tighter mb-4">
-              LSW<span className="text-lsw-blue">DLE</span>
+            <h1 className="text-7xl font-bold mb-4">
+              LSW<span className="text-blue-500">DLE</span>
             </h1>
             
-            
-            <div className="flex gap-3 justify-center">
+            <div className="flex gap-2 justify-center">
               {[
-                { label: 'Levels', val: stats.levels, color: 'border-lsw-blue text-lsw-blue' },
-                { label: 'Chars', val: stats.chars, color: 'border-lsw-yellow text-lsw-yellow' },
-                { label: 'Vehicles', val: stats.vehicles, color: 'border-white/40 text-white' }
+                { label: 'Levels', val: stats.levels, color: 'border-blue-500' },
+                { label: 'Chars', val: stats.chars, color: 'border-yellow-400' },
+                { label: 'Vehicles', val: stats.vehicles, color: 'border-slate-500' }
               ].map((stat) => (
-                <div key={stat.label} className={`bg-slate-900/50 border-b-2 ${stat.color} px-5 py-3 rounded-2xl min-w-[90px]`}>
-                  <p className="text-[9px] uppercase font-black opacity-50 tracking-widest">{stat.label}</p>
-                  <p className="text-2xl font-black italic">{session ? stat.val : '—'}</p>
+                <div key={stat.label} className={`bg-slate-900 border-b-4 ${stat.color} px-4 py-2 rounded-lg min-w-[80px]`}>
+                  <p className="text-[10px] uppercase font-bold text-slate-500">{stat.label}</p>
+                  <p className="text-xl font-bold">{session ? stat.val : '0'}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="grid gap-4 w-full max-w-sm">
-            <button onClick={() => setCurrentView('level-game')} className="group relative bg-slate-900 border border-white/5 p-6 rounded-2xl overflow-hidden hover:border-lsw-blue/50 transition-all">
-              <span className="relative z-10 font-black italic uppercase tracking-tight group-hover:text-lsw-blue transition-colors">Guess The Level</span>
-              <div className="absolute inset-0 bg-lsw-blue/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+          <div className="grid gap-3 w-full max-w-sm">
+            <button 
+              onClick={() => setCurrentView('level-game')} 
+              className="bg-slate-900 border border-slate-800 p-6 rounded-xl font-bold uppercase hover:bg-slate-800 text-blue-500"
+            >
+              Guess The Level
             </button>
-            <button onClick={() => setCurrentView('character-game')} className="group relative bg-slate-900 border border-white/5 p-6 rounded-2xl overflow-hidden hover:border-lsw-yellow/50 transition-all">
-              <span className="relative z-10 font-black italic uppercase tracking-tight group-hover:text-lsw-yellow transition-colors">Guess The Character</span>
-              <div className="absolute inset-0 bg-lsw-yellow/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <button 
+              onClick={() => setCurrentView('character-game')} 
+              className="bg-slate-900 border border-slate-800 p-6 rounded-xl font-bold uppercase hover:bg-slate-800 text-yellow-400"
+            >
+              Guess The Character
             </button>
-            <button onClick={() => setCurrentView('vehicle-game')} className="group relative bg-slate-900 border border-white/5 p-6 rounded-2xl overflow-hidden hover:border-white/40 transition-all">
-              <span className="relative z-10 font-black italic uppercase tracking-tight transition-colors">Guess The Vehicles</span>
-              <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <button 
+              onClick={() => setCurrentView('vehicle-game')} 
+              className="bg-slate-900 border border-slate-800 p-6 rounded-xl font-bold uppercase hover:bg-slate-800 text-slate-300"
+            >
+              Guess The Vehicle
             </button>
           </div>
 
           <button 
             onClick={() => { supabase.auth.signOut(); setIsGuest(false); }}
-            className="mt-16 text-slate-700 hover:text-red-400 uppercase text-[10px] font-black tracking-[0.2em] transition-all"
+            className="mt-16 text-slate-600 hover:text-white uppercase text-xs font-bold"
           >
-            {session ? `Logout: ${session.user.email?.split('@')[0]}` : 'Logout'}
+            {session ? `Sign Out (${session.user.email?.split('@')[0]})` : 'Back to Login'}
           </button>
         </div>
       )}
